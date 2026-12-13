@@ -613,3 +613,39 @@ img,video,iframe{max-width:100%}
   :root{scroll-behavior:auto}
   [data-reveal],.section-heading,.project-card,.service-card,.process-card,.value-item,.about-art,.contact-panel__aside{opacity:1;transform:none}
 }
+
+
+/* ODH colour + interaction layer: animation beyond scroll reveals */
+@media (prefers-reduced-motion: no-preference) {
+  .hero { isolation:isolate; }
+  .odh-ambient {position:absolute;z-index:0;pointer-events:none;filter:blur(2px);border-radius:50%;mix-blend-mode:multiply;opacity:.52}
+  .odh-ambient--a {width:260px;height:260px;top:7%;left:-85px;background:radial-gradient(circle at 35% 35%,#69d9ef 0,#69d9ef66 38%,transparent 72%);animation:odh-drift-a 13s ease-in-out infinite alternate}
+  .odh-ambient--b {width:330px;height:330px;right:20%;bottom:-180px;background:radial-gradient(circle at 50% 50%,#a995ff 0,#a995ff55 42%,transparent 72%);animation:odh-drift-b 16s ease-in-out infinite alternate}
+  .odh-ambient--c {width:180px;height:180px;right:3%;top:13%;background:radial-gradient(circle at 50% 50%,#ffc477 0,#ffc47766 40%,transparent 72%);animation:odh-drift-c 11s ease-in-out infinite alternate}
+  .hero-pink {background:linear-gradient(100deg,#2457c5 0%,#16a9ca 32%,#8267df 67%,#2457c5 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:odh-gradient-flow 7s ease-in-out infinite}
+  .hero-connector {animation:odh-spin-pop 9s linear infinite}
+  .hero-orbit--one {border-style:dashed;border-color:rgba(53,185,216,.3)}
+  .hero-orbit--two {border-color:rgba(139,117,232,.28)}
+  .identity-card {transform-origin:50% 8%;animation:odh-card-float 6s 1.3s ease-in-out infinite,odh-card-glint 8s 2s ease-in-out infinite}
+  .project-card {transform-style:preserve-3d}
+  .project-card:hover .project-type {animation:odh-label-nudge .45s ease}
+  .project-card:hover .project-link span {display:inline-block;animation:odh-arrow-hop .55s ease-in-out infinite alternate}
+  .service-icon {position:relative}
+  .service-card:hover .service-icon {animation:odh-icon-pop .65s cubic-bezier(.2,.8,.2,1)}
+  .hero-cta,.nav-cta,.filter-btn,.project-link {position:relative;overflow:hidden}
+  .hero-cta::after,.nav-cta::after {position:absolute;content:"";inset:-60% auto -60% -45%;width:30%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff8c,transparent);transition:left .65s ease}
+  .hero-cta:hover::after,.nav-cta:hover::after {left:125%}
+  .odh-pointer-glow {position:fixed;z-index:2;left:0;top:0;width:300px;height:300px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(53,185,216,.11),rgba(139,117,232,.07) 38%,transparent 70%);transition:opacity .25s ease}
+  body.odh-pointer-active .odh-pointer-glow {opacity:1}
+}
+@keyframes odh-drift-a {to{transform:translate(95px,65px) scale(1.22)}}
+@keyframes odh-drift-b {to{transform:translate(-110px,-75px) scale(.88)}}
+@keyframes odh-drift-c {to{transform:translate(-55px,95px) scale(1.16)}}
+@keyframes odh-gradient-flow {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes odh-spin-pop {0%,88%,100%{transform:rotate(0) scale(1)}92%{transform:rotate(90deg) scale(1.18)}}
+@keyframes odh-card-glint {0%,72%,100%{box-shadow:0 22px 55px rgba(22,55,110,.17)}82%{box-shadow:0 22px 60px rgba(53,185,216,.3),0 0 0 5px rgba(139,117,232,.08)}}
+@keyframes odh-label-nudge {0%,100%{letter-spacing:normal}50%{letter-spacing:.08em}}
+@keyframes odh-arrow-hop {to{transform:translate(3px,-3px)}}
+@keyframes odh-icon-pop {0%{transform:rotate(0) scale(1)}35%{transform:rotate(-18deg) scale(1.2)}70%{transform:rotate(8deg) scale(.96)}100%{transform:rotate(0) scale(1.08)}}
+@media(max-width:760px){.odh-ambient--a{width:180px;height:180px}.odh-ambient--b{width:220px;height:220px}.odh-pointer-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.odh-ambient,.odh-pointer-glow{display:none}.hero-pink{background:none;color:var(--blue-700);animation:none}}
