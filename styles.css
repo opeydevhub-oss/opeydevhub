@@ -565,3 +565,51 @@ img,video,iframe{max-width:100%}
   .task-board{grid-template-columns:42px minmax(0,1fr)}
   .portal-scene{grid-template-columns:46px minmax(0,1fr)}
 }
+
+
+/* ODH motion system: varied, purposeful interactions */
+:root{scroll-behavior:smooth}
+@media(prefers-reduced-motion:no-preference){
+  .hero-kicker{animation:odh-rise .75s .08s both}
+  .hero h1{animation:odh-title-in 1s .16s cubic-bezier(.2,.75,.2,1) both}
+  .hero-intro>p{animation:odh-rise .85s .3s both}
+  .hero-cta{animation:odh-pop .7s .48s both}
+  .hanging-card-wrap{animation:odh-card-enter 1.1s .18s cubic-bezier(.2,.8,.2,1) both}
+  .identity-card{animation:odh-card-float 6s 1.3s ease-in-out infinite}
+  .card-cord{transform-origin:top center;animation:odh-sway 5s 1.2s ease-in-out infinite}
+  .hero-orbit--one{animation:odh-orbit 36s linear infinite}
+  .hero-orbit--two{animation:odh-orbit 24s linear infinite reverse}
+  .hero::after{position:absolute;z-index:0;top:-20%;left:-35%;width:25%;height:150%;content:"";pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:rotate(18deg);animation:odh-sheen 9s 2s ease-in-out infinite}
+  .skills-track{animation-duration:29s}
+  .skills-marquee:hover .skills-track{animation-play-state:paused}
+  [data-reveal],.section-heading,.project-card,.service-card,.process-card,.value-item,.about-art,.contact-panel__aside{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.2,1)}
+  .is-visible,[data-reveal].is-visible,.section-heading.is-visible,.project-card.is-visible,.service-card.is-visible,.process-card.is-visible,.value-item.is-visible,.about-art.is-visible,.contact-panel__aside.is-visible{opacity:1;transform:translateY(0)}
+  .project-card,.service-card{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1),box-shadow .3s ease,border-color .3s ease}
+  .project-card:hover,.service-card:hover{transform:translateY(-9px)}
+  .project-visual img,.project-visual .browser,.project-visual .school-scene,.project-visual .portal-scene{transition:transform .65s cubic-bezier(.2,.75,.2,1)}
+  .project-card:hover .project-visual img,.project-card:hover .project-visual .browser,.project-card:hover .project-visual .school-scene,.project-card:hover .project-visual .portal-scene{transform:scale(1.045)}
+  .service-icon{transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s ease}
+  .service-card:hover .service-icon{transform:rotate(-9deg) scale(1.12)}
+  .nav-links a:not(.nav-cta){transition:color .2s ease,transform .2s ease}
+  .nav-links a:not(.nav-cta):hover{transform:translateY(-2px)}
+  .hero-cta,.nav-cta,.project-link{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+  .hero-cta:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(40,91,215,.22)}
+  .contact-panel__aside:hover{transform:translateY(-5px)}
+  .process-card__number span{transition:transform .35s ease,background .35s ease}
+  .process-card:hover .process-card__number span{transform:rotate(12deg) scale(1.08);background:#e8f8fc}
+}
+@keyframes odh-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes odh-title-in{0%{opacity:0;transform:translateY(35px);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@keyframes odh-pop{0%{opacity:0;transform:scale(.82) translateY(14px)}70%{transform:scale(1.045)}100%{opacity:1;transform:scale(1)}}
+@keyframes odh-card-enter{0%{opacity:0;transform:translateY(48px) rotate(7deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes odh-card-float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-11px) rotate(-1deg)}}
+@keyframes odh-sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+@keyframes odh-orbit{to{transform:rotate(360deg)}}
+@keyframes odh-sheen{0%,65%,100%{left:-35%;opacity:0}72%{opacity:1}88%{left:120%;opacity:0}}
+.od h-scroll-progress{display:none}
+#odh-scroll-progress{position:fixed;z-index:300;top:0;left:0;width:100%;height:3px;pointer-events:none;background:transparent}
+#odh-scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--blue-700),var(--accent-cyan),var(--accent-violet),var(--accent-amber));transform:scaleX(0);transform-origin:left center}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  [data-reveal],.section-heading,.project-card,.service-card,.process-card,.value-item,.about-art,.contact-panel__aside{opacity:1;transform:none}
+}
