@@ -53,27 +53,62 @@
   var year = document.querySelector("[data-current-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  var revealItems = document.querySelectorAll("[data-reveal]");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealItems = document.querySelectorAll(
+    "[data-reveal], .section-heading, .project-card, .service-card, .process-card, .value-item, .about-art, .contact-panel__aside"
+  );
 
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  if (!reduceMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("has-js");
-
-    var observer = new IntersectionObserver(function (entries) {
+    var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        var siblings = entry.target.parentElement
+          ? Array.prototype.slice.call(entry.target.parentElement.children)
+          : [];
+        var index = siblings.indexOf(entry.target);
+        entry.target.style.transitionDelay = Math.min(Math.max(index, 0) * 75, 420) + "ms";
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -16px 0px" });
-
-    revealItems.forEach(function (item) {
-      observer.observe(item);
-    });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
   } else {
-    revealItems.forEach(function (item) {
-      item.classList.add("is-visible");
+    revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+  }
+
+  /* Reading progress indicator */
+  var progress = document.createElement("div");
+  progress.id = "odh-scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  progress.innerHTML = "<span></span>";
+  document.body.appendChild(progress);
+  var progressBar = progress.firstElementChild;
+  var ticking = false;
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? window.scrollY / max : 0;
+    progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, ratio)) + ")";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking && !reduceMotion) {
+      window.requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateProgress();
+
+  /* Gentle pointer tilt on project cards, disabled for touch and reduced motion */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".project-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width;
+        var y = (event.clientY - rect.top) / rect.height;
+        card.style.transform = "perspective(900px) rotateX(" + ((.5-y)*3) + "deg) rotateY(" + ((x-.5)*4) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
     });
   }
 })();
