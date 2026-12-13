@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafbfd">
+  <meta name="theme-color" content="#2a0814">
   <meta name="description" content="OPEY DEV HUB builds thoughtful, responsive websites and practical web applications for businesses, schools, founders and emerging brands.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="OPEY DEV HUB | Thoughtful websites, useful digital products">
-  <meta property="og:description" content="Responsive websites and practical web applications, built with clarity and care.">
+  <meta property="og:title" content="OPEY DEV HUB | Digital tools for real work">
+  <meta property="og:description" content="Business websites, online stores, school portals and practical web applications.">
   <meta property="og:url" content="https://opeydevhub-oss.github.io/opeydevhub/">
   <meta property="og:image" content="https://opeydevhub-oss.github.io/opeydevhub/myphoto.png">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="preload" as="image" href="./myphoto.png" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <title>OPEY DEV HUB | Thoughtful websites, useful digital products</title>
 </head>
 <body>
@@ -21,85 +21,49 @@
 
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="OPEY DEV HUB home">
-        <span class="brand-mark" aria-hidden="true">O.</span>
-        <span class="brand-copy">
-          <span class="brand-name">OPEY DEV HUB</span>
-          <span class="brand-tagline">Code · Create · Elevate</span>
-        </span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
+      <a class="brand" href="#home" aria-label="OPEY DEV HUB home"><span class="brand-mark">O.</span><span class="brand-name">OPEY DEV HUB</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#process">Approach</a>
-        <a class="btn btn--primary nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a>
+        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="availability"><span class="availability__dot" aria-hidden="true"></span> Available for selected projects</div>
-          <div class="eyebrow hero-kicker">Independent digital studio · Nigeria</div>
-          <h1 id="hero-title">Digital tools for<br><span class="highlight">real work.</span></h1>
-          <p class="hero-lead">OPEY DEV HUB designs and builds business websites, online stores, school portals and practical web applications that make everyday work clearer and easier.</p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
-            <a class="btn btn--secondary" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-footnote"><span class="hero-footnote__line" aria-hidden="true"></span> Considered design. Practical builds. A focus on the details.</div>
+      <div class="hero-orbit hero-orbit--one" aria-hidden="true"></div><div class="hero-orbit hero-orbit--two" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-intro">
+          <span class="hero-kicker">INDEPENDENT DIGITAL STUDIO · NIGERIA</span>
+          <h1 id="hero-title">SOFTWARE <span class="hero-connector">✳</span> ENGINEER<br><span class="hero-pink">WEB DEVELOPER</span></h1>
+          <p>Building useful websites, digital products and practical business tools with care, clarity and a little creative edge.</p>
+          <a class="hero-cta" href="#contact">Work with OPEY <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="hero-visual" aria-label="About the person behind OPEY DEV HUB">
-          <div class="hero-visual__halo" aria-hidden="true"></div>
-          <div class="hero-visual__grid" aria-hidden="true"></div>
-          <div class="portrait-frame">
-            <img src="./myphoto.png" alt="Portrait of Azeez Opeyemi" width="1280" height="853" fetchpriority="high">
-            <div class="portrait-caption">
-              <div>
-                <p class="portrait-caption__name">Azeez Opeyemi</p>
-                <p class="portrait-caption__role">The person behind OPEY DEV HUB</p>
-              </div>
-              <span class="portrait-caption__mark" aria-hidden="true">&lt;/&gt;</span>
-            </div>
-          </div>
-          <div class="float-note float-note--top">
-            <span class="float-note__icon" aria-hidden="true">✳</span>
-            <span><strong>Designed with care</strong><small>Every detail has a job</small></span>
-          </div>
-          <div class="float-note float-note--bottom">
-            <span class="float-note__icon" aria-hidden="true">↗</span>
-            <span><strong>Made for real use</strong><small>Useful beyond launch</small></span>
-          </div>
-          <span class="hero-index" aria-hidden="true">ODH / 01</span>
+        <div class="hanging-card-wrap"><span class="card-cord" aria-hidden="true"></span>
+          <article class="identity-card">
+            <div class="identity-card__top"><span>OPEY DEV HUB</span><span>01 / 26</span></div>
+            <img src="./myphoto.png" alt="Azeez Opeyemi, founder of OPEY DEV HUB" width="1280" height="853">
+            <div class="identity-card__name">AZEEZ OPEYEMI</div><div class="identity-card__role">Digital builder · Studio founder</div>
+            <div class="identity-card__barcode" aria-hidden="true"></div>
+          </article><span class="identity-card-caption">IDEAS INTO USEFUL DIGITAL EXPERIENCES</span>
         </div>
       </div>
+      <div class="hero-bottomline"><span>DESIGN WITH INTENT</span><span>BUILD WITH PURPOSE</span><span>ODH — 2026</span></div>
     </section>
 
-    <section class="capability-strip" aria-label="Types of work">
-      <div class="container capability-strip__inner">
-        <div class="capability"><span class="capability__symbol" aria-hidden="true">▤</span> Business websites</div>
-        <div class="capability"><span class="capability__symbol" aria-hidden="true">◈</span> Online stores</div>
-        <div class="capability"><span class="capability__symbol" aria-hidden="true">▦</span> School portals</div>
-        <div class="capability"><span class="capability__symbol" aria-hidden="true">⌘</span> Workflow automation</div>
-      </div>
-    </section>
+    <section class="skills-marquee" aria-label="Tools and capabilities"><div class="skills-track">
+      <span>WEB DEVELOPMENT</span><i>✳</i><span>JAVASCRIPT</span><i>✳</i><span>AI-ASSISTED BUILDING</span><i>✳</i><span>BUSINESS SYSTEMS</span><i>✳</i><span>SCHOOL PORTALS</span><i>✳</i><span>WORKFLOW AUTOMATION</span><i>✳</i>
+      <span aria-hidden="true">WEB DEVELOPMENT</span><i aria-hidden="true">✳</i><span aria-hidden="true">JAVASCRIPT</span><i aria-hidden="true">✳</i><span aria-hidden="true">AI-ASSISTED BUILDING</span><i aria-hidden="true">✳</i><span aria-hidden="true">BUSINESS SYSTEMS</span><i aria-hidden="true">✳</i><span aria-hidden="true">SCHOOL PORTALS</span><i aria-hidden="true">✳</i><span aria-hidden="true">WORKFLOW AUTOMATION</span><i aria-hidden="true">✳</i>
+    </div></section>
 
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-heading" data-reveal>
           <div class="section-heading__copy">
-            <span class="eyebrow">Selected work</span>
-            <h2 id="work-title">Built to solve a real need.</h2>
-            <p>A selection of websites and digital products shaped around clear communication, useful features and the people who use them.</p>
+            <span class="eyebrow">THE WORK SO FAR</span>
+            <h2 id="work-title">A few things brought to life.</h2>
+            <p>From business websites to working platforms, each project starts with a real need and a clear direction.</p>
           </div>
           <a class="text-link" href="https://github.com/opeydevhub-oss" target="_blank" rel="noopener noreferrer">More on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
@@ -261,9 +225,9 @@
       <div class="container">
         <div class="section-heading" data-reveal>
           <div class="section-heading__copy">
-            <span class="eyebrow">What I can help with</span>
-            <h2 id="services-title">The right build for the job.</h2>
-            <p>Not every business needs the same thing. The goal is to make something useful, clear and appropriate for the people it serves.</p>
+            <span class="eyebrow">WHAT OPEY DEV HUB DOES</span>
+            <h2 id="services-title">Digital work, made practical.</h2>
+            <p>Thoughtful design and useful functionality, shaped around what your business, school or idea actually needs.</p>
           </div>
         </div>
 
@@ -300,14 +264,10 @@
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
-        <div class="about-art" aria-hidden="true" data-reveal>
-          <span class="about-art__mark">OPEY DEV HUB / STUDIO NOTES</span>
-          <span class="about-art__monogram">O.</span>
-          <div class="about-art__footer"><span>CODE WITH CLARITY</span><span>BUILD WITH PURPOSE</span></div>
-        </div>
+        <div class="about-art" data-reveal><img src="./myphoto.png" alt="Azeez Opeyemi behind OPEY DEV HUB" loading="lazy"><span class="about-art__mark">THE PERSON BEHIND THE BUILDS</span><div class="about-art__footer"><span>LEARN</span><span>BUILD</span><span>IMPROVE</span></div></div>
         <div class="about-copy" data-reveal>
-          <span class="eyebrow">A little about me</span>
-          <h2 id="about-title">A builder who cares about the details.</h2>
+          <span class="eyebrow">BEHIND THE SCREEN</span>
+          <h2 id="about-title">Curious by nature. A builder by choice.</h2>
           <p>I'm Azeez, the person behind OPEY DEV HUB. I started learning web development independently while studying Agricultural Economics, and kept going by turning what I learned into real projects.</p>
           <p>I enjoy bringing structure to an idea: understanding the need, shaping the experience, and building a site that is easy to use on both phones and desktops. Each project is also a chance to improve my judgement, craft and delivery.</p>
           <div class="value-list" aria-label="Principles">
@@ -324,8 +284,8 @@
       <div class="container">
         <div class="section-heading" data-reveal>
           <div class="section-heading__copy">
-            <span class="eyebrow">A clear process</span>
-            <h2 id="process-title">Good work starts with good questions.</h2>
+            <span class="eyebrow">HOW WE WORK</span>
+            <h2 id="process-title">From first idea to finished build.</h2>
             <p>A straightforward path from the first conversation to a useful finished website, with expectations kept clear along the way.</p>
           </div>
         </div>
@@ -354,8 +314,8 @@
         <div class="contact-panel" data-reveal>
           <div class="contact-panel__grid">
             <div>
-              <span class="eyebrow">Have something in mind?</span>
-              <h2 id="contact-title">Let's make your next idea useful.</h2>
+              <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
+              <h2 id="contact-title">Your next idea could be the next build.</h2>
               <p>Tell me what you're building, what is not working, or what you want your website to help you achieve. We'll start with a conversation.</p>
               <div class="contact-panel__actions">
                 <a class="btn btn--light" href="https://wa.me/2348165577719?text=Hello%20OPEY%20DEV%20HUB%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer">Discuss a project <span aria-hidden="true">↗</span></a>
@@ -390,6 +350,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=3" defer></script>
+  <script src="./script.js?v=4" defer></script>
 </body>
 </html>
