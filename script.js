@@ -3,26 +3,6 @@
   "use strict";
 
 
-  var intro = document.getElementById("intro-scene");
-  var introSkip = document.getElementById("intro-skip");
-  if (intro) {
-    var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function closeIntro() {
-      if (!intro || intro.classList.contains("is-leaving")) return;
-      intro.classList.add("is-leaving");
-      window.setTimeout(function () {
-        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-      }, 600);
-    }
-    if (motionPreference) {
-      intro.classList.add("intro-scene--reduced");
-      window.setTimeout(closeIntro, 1800);
-    } else {
-      if (introSkip) introSkip.addEventListener("click", closeIntro);
-      window.setTimeout(closeIntro, 3000);
-    }
-  }
-
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".nav-links");
 
