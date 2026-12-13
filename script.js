@@ -146,4 +146,29 @@
     });
   }
 
+
+  /* Pointer-responsive hero depth and accessible project-stack setup */
+  if (!reduceMotion && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var heroSurface = document.querySelector(".hero");
+    if (heroSurface) {
+      heroSurface.addEventListener("pointermove", function (event) {
+        var rect = heroSurface.getBoundingClientRect();
+        var px = (event.clientX - rect.left) / rect.width - .5;
+        var py = (event.clientY - rect.top) / rect.height - .5;
+        heroSurface.style.setProperty("--pointer-x", (px * 18) + "px");
+        heroSurface.style.setProperty("--pointer-y", (py * 14) + "px");
+      }, {passive:true});
+    }
+  }
+  /* Keep filtered project cards from leaving empty sticky layers */
+  filters.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var visibleCards = projects.filter(function (card) { return !card.hidden; });
+      visibleCards.forEach(function (card, index) {
+        card.style.setProperty("--stack-order", String(index + 1));
+        card.style.zIndex = String(index + 1);
+      });
+    });
+  });
+
 })();
