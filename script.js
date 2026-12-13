@@ -111,4 +111,39 @@
       card.addEventListener("pointerleave", function () { card.style.transform = ""; });
     });
   }
+
+  /* Colour atmosphere and small, independent interactions */
+  var hero = document.querySelector(".hero");
+  if (hero && !reduceMotion) {
+    ["a","b","c"].forEach(function (kind) {
+      var orb = document.createElement("span");
+      orb.className = "odh-ambient odh-ambient--" + kind;
+      orb.setAttribute("aria-hidden","true");
+      hero.appendChild(orb);
+    });
+  }
+  if (!reduceMotion && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var glow = document.createElement("div");
+    glow.className = "odh-pointer-glow";
+    glow.setAttribute("aria-hidden","true");
+    document.body.appendChild(glow);
+    document.addEventListener("pointermove", function (event) {
+      glow.style.left = event.clientX + "px";
+      glow.style.top = event.clientY + "px";
+      document.body.classList.add("odh-pointer-active");
+    }, {passive:true});
+    document.addEventListener("pointerleave", function () {
+      document.body.classList.remove("odh-pointer-active");
+    });
+    document.querySelectorAll(".hero-cta,.nav-cta").forEach(function (button) {
+      button.addEventListener("pointermove", function (event) {
+        var rect = button.getBoundingClientRect();
+        var dx = (event.clientX - rect.left - rect.width/2) / rect.width;
+        var dy = (event.clientY - rect.top - rect.height/2) / rect.height;
+        button.style.transform = "translate(" + (dx*5) + "px," + (dy*4) + "px)";
+      });
+      button.addEventListener("pointerleave", function () { button.style.transform = ""; });
+    });
+  }
+
 })();
