@@ -496,3 +496,72 @@ p { text-wrap: pretty; }
  .hero-bottomline{width:calc(100% - 38px);font-size:.48rem;letter-spacing:.09em}
 }
 @media(prefers-reduced-motion:reduce){.skills-track{animation:none}.hero-cta{transition:none}}
+
+
+/* Responsive hardening for the OPEY DEV HUB studio refresh */
+:root{
+  --accent-cyan:#35b9d8;
+  --accent-violet:#8b75e8;
+  --accent-amber:#ffb45c;
+}
+html,body{max-width:100%;overflow-x:clip}
+.container,.hero-inner,.section-heading,.project-card,.project-content,.about-grid,.contact-panel__grid{min-width:0}
+img,video,iframe{max-width:100%}
+.skills-marquee{max-width:100%}
+.skills-track{will-change:transform}
+.project-card:nth-child(3n) .project-type{color:var(--accent-cyan)}
+.project-card:nth-child(3n + 1) .project-type{color:var(--blue-700)}
+.project-card:nth-child(3n + 2) .project-type{color:var(--accent-violet)}
+.project-card:nth-child(4n) .project-link{color:#a56a1d}
+.service-card:nth-child(3n + 1) .service-icon{color:var(--blue-700);background:#edf3ff}
+.service-card:nth-child(3n + 2) .service-icon{color:#6f5bd2;background:#f1edff;border-color:#e2dcff}
+.service-card:nth-child(3n) .service-icon{color:#168ba8;background:#e8f8fc;border-color:#d1f0f6}
+.eyebrow::before{background:linear-gradient(90deg,var(--blue-600),var(--accent-cyan))}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:minmax(0,1fr);gap:30px;text-align:center}
+  .hero-intro{margin-inline:auto}
+  .hero-kicker{justify-content:center}
+  .hero-intro p{margin-inline:auto}
+  .hanging-card-wrap{justify-self:center}
+  .hero-bottomline{width:calc(100% - 40px)}
+  .nav-wrap{gap:14px}
+}
+@media(max-width:760px){
+  .site-header{width:100%}
+  .nav-wrap{min-height:66px}
+  .nav-links{z-index:5;max-height:calc(100dvh - 82px);overflow-y:auto}
+  .hero{padding-top:88px}
+  .hero-inner{gap:18px}
+  .hero h1{font-size:clamp(2.45rem,9.5vw,4rem);overflow-wrap:anywhere}
+  .hero-intro p{max-width:36rem}
+  .hanging-card-wrap{width:min(78%,300px);margin-top:34px}
+  .card-cord{top:-78px;height:105px}
+  .identity-card img{height:170px}
+  .hero-bottomline{gap:8px;font-size:.48rem;letter-spacing:.08em}
+  .project-grid,.services-grid,.process-grid{min-width:0}
+  .project-visual{min-width:0}
+  .project-visual .browser,.project-visual .school-scene,.project-visual .portal-scene{max-width:100%}
+  .project-card h3{overflow-wrap:anywhere}
+  .contact-panel,.contact-panel__grid,.contact-panel__aside{min-width:0}
+}
+@media(max-width:560px){
+  .hero-bottomline span:nth-child(2){display:none}
+  .hero-bottomline{justify-content:space-between}
+  .skills-track{gap:16px}
+  .skills-track span{font-size:.62rem}
+  .filters{display:flex;flex-wrap:wrap}
+  .filter-btn{max-width:100%}
+  .project-tags{display:flex;flex-wrap:wrap}
+  .about-art img{height:340px}
+}
+@media(max-width:380px){
+  :root{--gutter:16px}
+  .brand-name{font-size:.76rem}
+  .hero h1{font-size:clamp(2.1rem,10vw,2.6rem)}
+  .hanging-card-wrap{width:min(86%,280px)}
+  .identity-card{padding:11px}
+  .hero-bottomline{font-size:.43rem}
+  .project-visual{padding:12px}
+  .task-board{grid-template-columns:42px minmax(0,1fr)}
+  .portal-scene{grid-template-columns:46px minmax(0,1fr)}
+}
