@@ -857,3 +857,28 @@ img,video,iframe{max-width:100%}
 .review-showcase.review-started .review-float,.review-showcase.review-started .review-orbit,.review-showcase.review-started .review-live i{animation-play-state:running}
 .review-showcase .review-bubble,.review-showcase .review-typing{animation-play-state:paused}
 .review-showcase.review-started .review-bubble,.review-showcase.review-started .review-typing{animation-play-state:running}
+
+
+/* Hanging founder portrait: colourful gallery card on a gently swinging cord */
+.hero-card-stage{min-height:570px;align-content:start;padding-top:0}
+.hero-hanging-wrap{position:relative;display:grid;justify-items:center;padding-top:68px;transform-origin:50% 0;animation:hero-card-sway 4.8s ease-in-out infinite}
+.hero-card-rope{position:absolute;top:0;left:50%;width:3px;height:72px;border-radius:5px;background:linear-gradient(90deg,#c5a66c,#fff0c2 45%,#a9874e);box-shadow:0 0 0 3px #ffffff65,0 3px 8px #8d6d3b35;transform:translateX(-50%)}
+.hero-card-rope:before{content:"";position:absolute;top:65px;left:50%;width:13px;height:13px;border:3px solid #c9a75f;border-radius:50%;background:#fff8df;transform:translate(-50%,-50%);box-shadow:0 2px 8px #8b6a3938}
+.hero-flip-card{z-index:1}
+@keyframes hero-card-sway{0%,100%{transform:rotate(-3.2deg)}50%{transform:rotate(3.2deg)}}
+.hero-profile-face{background:linear-gradient(145deg,#fff 0%,#f1eaff 48%,#e3f7ff 100%);border:2px solid #fff;box-shadow:inset 0 0 0 1px #b9caff,0 28px 75px #183b7b2b}
+.hero-profile-face img{border:4px solid white;box-shadow:0 8px 24px #526da42a}
+.hero-profile-top b{background:linear-gradient(90deg,#285bd7,#9b61db,#e56d9b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-profile-bottom i{color:#e4a83f;text-shadow:0 0 15px #f6d98c}
+.hero-card-hint{bottom:0}
+.contact-founder-card{position:relative;display:flex;align-items:center;gap:16px;min-height:150px;padding:18px 22px!important;overflow:hidden;border:1px solid #ffffff8c;border-radius:22px;background:linear-gradient(125deg,#dff6ff,#f1e8ff 52%,#fff0d8)!important;box-shadow:0 18px 42px #1e3b7620}
+.contact-founder-card:before{content:"";position:absolute;inset:7px;border:1px solid #ffffffb8;border-radius:16px;pointer-events:none}
+.contact-founder-card img{position:relative;z-index:1;width:86px;height:86px;flex:0 0 86px;object-fit:cover;object-position:center 24%;border:4px solid white;border-radius:22px;box-shadow:0 8px 22px #314e8a30}
+.contact-founder-card__copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;text-align:left}
+.contact-founder-card__copy small{color:#6578a0;font-size:.57rem;font-weight:850;letter-spacing:.12em}
+.contact-founder-card__copy strong{color:#203e78;font-size:1rem;letter-spacing:.04em}
+.contact-founder-card__copy em{color:#677b9c;font-size:.72rem;font-style:normal}
+.contact-founder-card__spark{position:absolute;top:10px;right:17px;color:#d99b35;font-size:1.8rem;animation:hero-hint-turn 5s ease-in-out infinite}
+@media(max-width:760px){.hero-card-stage{min-height:525px;padding-top:0}.hero-hanging-wrap{padding-top:62px}.hero-card-rope{height:66px}.hero-card-rope:before{top:59px}.contact-founder-card{justify-content:center;min-height:132px}.contact-founder-card img{width:76px;height:76px;flex-basis:76px}}
+@media(max-width:400px){.hero-card-stage{min-height:495px}.hero-flip-card{height:380px}.hero-profile-face img{height:270px}}
+@media(prefers-reduced-motion:reduce){.hero-hanging-wrap,.contact-founder-card__spark{animation:none!important}}
