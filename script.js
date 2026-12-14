@@ -171,4 +171,47 @@
     });
   });
 
+
+  /* Hero portrait card: auto-reveal after three seconds, or immediately on tap/click */
+  var heroFlipCard = document.querySelector(".hero-flip-card");
+  var heroLaptop = document.querySelector(".hero-laptop");
+  if (heroFlipCard) {
+    var flipTimer = window.setTimeout(function () {
+      heroFlipCard.classList.add("is-flipped");
+      heroFlipCard.setAttribute("aria-pressed","true");
+      if (heroLaptop && !reduceMotion) {
+        heroLaptop.style.animation = "none";
+        void heroLaptop.offsetWidth;
+        heroLaptop.style.animation = "hero-laptop-open .95s cubic-bezier(.2,.8,.2,1) both";
+      }
+    }, 3000);
+    heroFlipCard.addEventListener("click", function () {
+      window.clearTimeout(flipTimer);
+      var flipped = heroFlipCard.classList.toggle("is-flipped");
+      heroFlipCard.setAttribute("aria-pressed",String(flipped));
+      if (flipped && heroLaptop && !reduceMotion) {
+        heroLaptop.style.animation = "none";
+        void heroLaptop.offsetWidth;
+        heroLaptop.style.animation = "hero-laptop-open .95s cubic-bezier(.2,.8,.2,1) both";
+      }
+    });
+  }
+
+  /* Start the review phone sequence only when the section enters the viewport */
+  var reviewShowcase = document.querySelector(".review-showcase");
+  if (reviewShowcase && "IntersectionObserver" in window) {
+    var reviewStarted = false;
+    var reviewObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting || reviewStarted) return;
+        reviewStarted = true;
+        reviewShowcase.classList.add("review-started");
+        reviewObserver.disconnect();
+      });
+    }, {threshold:0.25});
+    reviewObserver.observe(reviewShowcase);
+  } else if (reviewShowcase) {
+    reviewShowcase.classList.add("review-started");
+  }
+
 })();
