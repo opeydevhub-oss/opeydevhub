@@ -748,3 +748,65 @@ img,video,iframe{max-width:100%}
 @media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .hero-inner{background-image:radial-gradient(360px circle at calc(50% + var(--pointer-x,0px)) calc(50% + var(--pointer-y,0px)),rgba(53,185,216,.12),transparent 72%)}
 }
+
+/* Client appreciation showcase: rotating phone and sample chat */
+.reviews-section{padding-block:clamp(72px,9vw,118px);overflow:hidden;background:linear-gradient(180deg,#f5f8ff 0%,#fff 100%)}
+.reviews-heading{align-items:center}
+.reviews-stamp{flex:0 0 auto;padding:14px 18px;border:1px solid #cbd9f4;border-radius:15px;color:#4264a3;font-size:.64rem;font-weight:850;letter-spacing:.15em;line-height:1.7;transform:rotate(5deg)}
+.review-showcase{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(340px,1.15fr);align-items:center;gap:30px;min-height:610px;padding:clamp(28px,5vw,64px);overflow:hidden;border:1px solid #dce6f8;border-radius:32px;background:radial-gradient(circle at 78% 48%,#e2efff 0,transparent 37%),linear-gradient(125deg,#fff 0%,#f2f6ff 100%);box-shadow:0 28px 80px rgba(32,72,140,.09)}
+.review-copy{position:relative;z-index:2;max-width:430px}
+.review-live{display:inline-flex;align-items:center;gap:9px;color:#34745d;font-size:.66rem;font-weight:850;letter-spacing:.14em}
+.review-live i{width:8px;height:8px;border-radius:50%;background:#38bd83;box-shadow:0 0 0 5px #38bd831b;animation:review-pulse 1.8s ease-in-out infinite}
+.review-copy h3{margin:20px 0 14px;color:#172d53;font-size:clamp(2rem,4vw,3.5rem);line-height:1.05;letter-spacing:-.055em}
+.review-copy p{max-width:390px;color:#60708b;line-height:1.85}
+.review-disclaimer{display:inline-block;margin-top:20px;padding:9px 12px;border-radius:9px;background:#eaf0fb;color:#53698d;font-size:.72rem;font-weight:650}
+.review-device-stage{position:relative;display:grid;min-height:510px;place-items:center;perspective:1400px}
+.review-device{position:relative;width:260px;height:520px;transform-style:preserve-3d;animation:review-phone-turn 2.2s cubic-bezier(.2,.75,.2,1) both,review-phone-hover 5s 2.3s ease-in-out infinite}
+.review-phone-back,.review-phone-front{position:absolute;inset:0;overflow:hidden;border:5px solid #20232b;border-radius:43px;backface-visibility:hidden;box-shadow:0 28px 65px #12284b3d}
+.review-phone-back{display:flex;align-items:flex-end;justify-content:center;padding:25px 15px 32px;background:linear-gradient(145deg,#dbe4f2,#aebbd0 55%,#e9eef6)}
+.review-camera-island{position:absolute;top:22px;left:18px;display:grid;width:112px;height:112px;grid-template-columns:repeat(2,1fr);gap:8px;padding:9px;border:1px solid #9caac0;border-radius:28px;background:linear-gradient(145deg,#c7d2e3,#a9b8cf);box-shadow:inset 0 2px 8px #fff8}
+.review-camera-island i{width:39px;height:39px;border:4px solid #65738a;border-radius:50%;background:radial-gradient(circle at 38% 35%,#7187a5 0 12%,#1c273b 32%,#080e19 72%);box-shadow:0 1px 3px #fff}
+.review-camera-island i:nth-child(3){grid-column:2}
+.review-camera-island b{position:absolute;top:17px;right:15px;width:10px;height:10px;border-radius:50%;background:#e5d6aa}
+.review-apple-mark{position:absolute;top:48%;color:#8492a7;font-size:1.6rem}
+.review-phone-brand{color:#69788e;font-size:.66rem;font-weight:700;letter-spacing:.14em}
+.review-phone-front{transform:rotateY(180deg);padding:8px;background:#11151c}
+.review-screen{position:relative;height:100%;overflow:hidden;border-radius:34px;background:#e9e6df;font-family:Arial,sans-serif}
+.review-dynamic-island{position:absolute;z-index:4;top:8px;left:50%;width:82px;height:23px;border-radius:20px;background:#08090c;transform:translateX(-50%)}
+.review-status{display:flex;justify-content:space-between;padding:10px 15px 4px;color:#17202a;font-size:.62rem;font-weight:800}
+.review-chat-head{display:flex;align-items:center;gap:8px;height:55px;padding:9px;background:#f7f7f5;color:#17202a}
+.review-back-arrow{font-size:1.5rem;color:#168b71}
+.review-avatar{display:grid;width:30px;height:30px;place-items:center;border-radius:50%;background:#d7e8e1;color:#286e59;font-weight:800}
+.review-chat-head b,.review-chat-head small{display:block;font-size:.68rem}
+.review-chat-head small{margin-top:2px;color:#269b77;font-size:.55rem}
+.review-chat-actions{margin-left:auto;color:#168b71;font-size:1rem}
+.review-chat-body{position:relative;display:flex;height:calc(100% - 130px);flex-direction:column;align-items:flex-start;gap:10px;padding:13px 9px;background-color:#e9e6df;background-image:radial-gradient(#c9c5bc 0.65px,transparent .65px);background-size:13px 13px}
+.review-date{align-self:center;padding:5px 9px;border-radius:8px;background:#fff;color:#758078;font-size:.5rem;font-weight:800;letter-spacing:.12em}
+.review-bubble{max-width:94%;padding:9px 10px 6px;border-radius:10px;color:#25302c;font-size:.64rem;line-height:1.5;box-shadow:0 1px 2px #00000010;opacity:0}
+.review-bubble small{display:block;margin-top:4px;color:#85918a;text-align:right;font-size:.48rem}
+.review-outgoing{align-self:flex-end;background:#d8f6c9;animation:review-message-in .55s 2.65s ease both}
+.review-typing{display:flex;align-items:center;gap:4px;padding:7px 10px;border-radius:10px;background:#fff;color:#77827c;opacity:0;animation:review-typing-in .45s 3.65s ease both}
+.review-typing i{width:4px;height:4px;border-radius:50%;background:#84918a;animation:review-dots .8s ease-in-out infinite alternate}
+.review-typing i:nth-child(2){animation-delay:.15s}.review-typing i:nth-child(3){animation-delay:.3s}
+.review-typing span{margin-left:4px;font-size:.53rem}
+.review-incoming{background:#fff;animation:review-message-in .65s 4.55s ease both}
+.review-thanks{animation-delay:5.5s}
+.review-chat-input{display:flex;align-items:center;gap:9px;height:42px;padding:0 11px;background:#f7f7f5;color:#6f7d75}
+.review-chat-input i{flex:1;padding:8px 10px;border:1px solid #e1e5e1;border-radius:20px;background:#fff;font-size:.6rem;font-style:normal}
+.review-chat-input b{color:#168b71;font-size:.8rem}
+.review-orbit{position:absolute;width:390px;height:390px;border:1px solid #8db5ed55;border-radius:50%;pointer-events:none}
+.review-orbit--one{animation:review-orbit 18s linear infinite}
+.review-orbit--two{width:470px;height:470px;border-style:dashed;animation:review-orbit 28s linear infinite reverse}
+.review-float{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;padding:11px 14px;border:1px solid #ffffffd9;border-radius:13px;background:#ffffffd9;box-shadow:0 12px 30px #234a851a;backdrop-filter:blur(10px);animation:review-float 4s ease-in-out infinite}
+.review-float--star{top:15%;right:3%;color:#e3a33b}.review-float--star b{color:#53698d;font-size:.68rem}.review-float--heart{bottom:13%;left:4%;color:#ed7290;font-size:1.3rem;animation-delay:-1.5s}
+@keyframes review-phone-turn{0%{transform:rotateY(0) rotateZ(-8deg) scale(.8)}58%{transform:rotateY(205deg) rotateZ(4deg) scale(1.04)}100%{transform:rotateY(180deg) rotateZ(0) scale(1)}}
+@keyframes review-phone-hover{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes review-message-in{0%{opacity:0;transform:translateY(12px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes review-typing-in{to{opacity:1}}
+@keyframes review-dots{to{transform:translateY(-3px);opacity:.45}}
+@keyframes review-orbit{to{transform:rotate(360deg)}}
+@keyframes review-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes review-pulse{50%{box-shadow:0 0 0 9px #38bd830c}}
+@media(max-width:800px){.review-showcase{grid-template-columns:1fr;gap:0;padding:30px 22px}.review-copy{max-width:600px}.review-device-stage{min-height:560px}.reviews-stamp{display:none}}
+@media(max-width:480px){.review-device-stage{min-height:515px;transform:scale(.88);margin:-20px -25px}.review-orbit--two{width:390px;height:390px}.review-orbit--one{width:330px;height:330px}.review-float--star{right:0}.review-float--heart{left:0}}
+@media(prefers-reduced-motion:reduce){.review-device,.review-orbit,.review-float,.review-live i,.review-typing i{animation:none!important}.review-device{transform:rotateY(180deg)}.review-bubble,.review-typing{opacity:1;animation:none}}
