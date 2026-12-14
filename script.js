@@ -172,6 +172,50 @@
   });
 
 
+  /* Project constellation: all tiles appear together, then one can be brought forward */
+  var projectGrid = document.querySelector(".project-scatter-grid");
+  if (projectGrid) {
+    var projectCards = Array.prototype.slice.call(projectGrid.querySelectorAll(".project-card"));
+    projectCards.forEach(function(card,index) {
+      card.setAttribute("tabindex","0");
+      card.setAttribute("role","button");
+      card.setAttribute("aria-label","Explore project: " + ((card.querySelector("h3") || {}).textContent || "Project"));
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "project-card-close";
+      close.setAttribute("aria-label","Close project details");
+      close.textContent = "×";
+      close.hidden = true;
+      close.addEventListener("click",function(event) {
+        event.stopPropagation();
+        projectGrid.classList.remove("has-selection");
+        projectCards.forEach(function(item){item.classList.remove("is-selected");item.removeAttribute("aria-expanded");});
+        projectCards.forEach(function(item){var b=item.querySelector(".project-card-close");if(b)b.hidden=true;});
+        card.focus();
+      });
+      card.appendChild(close);
+      card.addEventListener("click",function(event) {
+        if (event.target.closest("a") || event.target.closest(".project-card-close")) return;
+        if (card.classList.contains("is-selected")) return;
+        projectCards.forEach(function(item){
+          item.classList.remove("is-selected");
+          item.setAttribute("aria-expanded","false");
+          var b=item.querySelector(".project-card-close");if(b)b.hidden=true;
+        });
+        card.classList.add("is-selected");
+        card.setAttribute("aria-expanded","true");
+        close.hidden=false;
+        projectGrid.classList.add("has-selection");
+        close.focus({preventScroll:true});
+      });
+      card.addEventListener("keydown",function(event) {
+        if (event.target!==card) return;
+        if (event.key==="Enter" || event.key===" ") {event.preventDefault();card.click();}
+      });
+    });
+    window.setTimeout(function(){projectGrid.classList.add("project-scatter-ready");},220);
+  }
+
   /* Hero portrait card: auto-reveal after three seconds, or immediately on tap/click */
   var heroFlipCard = document.querySelector(".hero-flip-card");
   var heroLaptop = document.querySelector(".hero-laptop");
