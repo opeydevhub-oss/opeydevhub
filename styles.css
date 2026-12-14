@@ -682,6 +682,16 @@ img,video,iframe{max-width:100%}
   .project-grid .project-card:nth-child(8){z-index:8}
   .project-grid .project-card:nth-child(9){z-index:9}
   .project-grid .project-card:nth-child(10){z-index:10}
+  .project-grid .project-card:nth-child(1){top:clamp(92px,12vh,124px)}
+  .project-grid .project-card:nth-child(2){top:calc(clamp(92px,12vh,124px) + 12px)}
+  .project-grid .project-card:nth-child(3){top:calc(clamp(92px,12vh,124px) + 24px)}
+  .project-grid .project-card:nth-child(4){top:calc(clamp(92px,12vh,124px) + 36px)}
+  .project-grid .project-card:nth-child(5){top:calc(clamp(92px,12vh,124px) + 48px)}
+  .project-grid .project-card:nth-child(6){top:calc(clamp(92px,12vh,124px) + 60px)}
+  .project-grid .project-card:nth-child(7){top:calc(clamp(92px,12vh,124px) + 72px)}
+  .project-grid .project-card:nth-child(8){top:calc(clamp(92px,12vh,124px) + 84px)}
+  .project-grid .project-card:nth-child(9){top:calc(clamp(92px,12vh,124px) + 96px)}
+  .project-grid .project-card:nth-child(10){top:calc(clamp(92px,12vh,124px) + 108px)}
   .project-grid .project-card:not(.project-card--featured){display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);column-gap:clamp(22px,4vw,48px);align-content:center;padding:clamp(24px,3vw,38px)}
   .project-grid .project-card:not(.project-card--featured) .project-visual{grid-row:1 / span 6;align-self:stretch;min-height:260px}
   .project-grid .project-card:not(.project-card--featured) .project-meta{align-self:end}
@@ -733,3 +743,9 @@ img,video,iframe{max-width:100%}
 @media(max-width:899px){.odh-social-dock{right:12px;bottom:12px;gap:7px}.odh-social-dock a{width:42px;height:42px;padding-inline:11px}}
 @media(max-width:560px){.odh-social-dock{right:9px;bottom:10px}.odh-social-dock a{width:39px;height:39px}}
 @media(prefers-reduced-motion:reduce){.odh-social-dock{opacity:1;transform:none;animation:none}.odh-social-dock a em{display:none}}
+
+/* Pointer-responsive ambient depth */
+@media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;background:radial-gradient(360px circle at calc(50% + var(--pointer-x,0px)) calc(50% + var(--pointer-y,0px)),rgba(53,185,216,.12),transparent 72%);transition:background .12s linear}
+  .hero-inner{position:relative;z-index:1}
+}
