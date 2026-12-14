@@ -746,6 +746,5 @@ img,video,iframe{max-width:100%}
 
 /* Pointer-responsive ambient depth */
 @media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;background:radial-gradient(360px circle at calc(50% + var(--pointer-x,0px)) calc(50% + var(--pointer-y,0px)),rgba(53,185,216,.12),transparent 72%);transition:background .12s linear}
-  .hero-inner{position:relative;z-index:1}
+  .hero-inner{background-image:radial-gradient(360px circle at calc(50% + var(--pointer-x,0px)) calc(50% + var(--pointer-y,0px)),rgba(53,185,216,.12),transparent 72%)}
 }
