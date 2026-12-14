@@ -2,6 +2,32 @@
 (function () {
   "use strict";
 
+  /* Persistent light/dark theme switch */
+  var themeToggle = document.querySelector(".theme-toggle");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    var dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      var icon = themeToggle.querySelector(".theme-toggle__icon");
+      var label = themeToggle.querySelector(".theme-toggle__label");
+      if (icon) icon.textContent = dark ? "☀" : "☾";
+      if (label) label.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b1220" : "#fafbfd");
+    try { window.localStorage.setItem("odh-theme", dark ? "dark" : "light"); } catch (error) {}
+  }
+  if (themeToggle) {
+    var savedTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    applyTheme(savedTheme);
+    themeToggle.addEventListener("click", function () {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+  }
+
+
 
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".nav-links");
